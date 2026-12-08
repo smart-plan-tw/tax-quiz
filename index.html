@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>1分鐘保單稅務體檢小測驗｜專屬顧問服務</title>
+    <!-- 引入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入 Google Fonts Noto Sans TC 與 Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 平滑捲動與基礎樣式優化 */
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background-color: #f1f5f9;
+            color: #1e293b;
+        }
+        /* 選項卡片點擊動態效果 */
+        .option-card {
+            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .option-card:active {
+            transform: scale(0.985);
+        }
+        .option-card.selected {
+            border-color: #d97706;
+            background-color: #fffbeb;
+            box-shadow: 0 10px 25px -5px rgba(217, 119, 6, 0.18), 0 4px 10px -2px rgba(15, 23, 42, 0.08);
+        }
+        /* 報告淡入滑動動畫 */
+        @keyframes slideUpFade {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-report {
+            animation: slideUpFade 0.38s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- 頂部品牌視覺區塊 (Hero Header) -->
+    <header class="bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 text-white pt-8 pb-12 px-4 sm:px-6 relative overflow-hidden shadow-lg">
+        <!-- 裝飾性金色光暈 -->
+        <div class="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 rounded-full bg-amber-500/10 blur-2xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 -ml-16 -mb-16 w-48 h-48 rounded-full bg-blue-400/10 blur-xl pointer-events-none"></div>
+
+        <div class="max-w-xl mx-auto relative z-10 text-center">
+            <!-- 標籤徽章 -->
+            <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold mb-3 tracking-wide">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+                <span>家庭資產與保單規劃自我檢測</span>
+            </div>
+
+            <!-- 主標題 -->
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white leading-snug mb-2.5">
+                1分鐘保單稅務體檢小測驗
+            </h1>
+
+            <!-- 副標題 -->
+            <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-md mx-auto">
+                保單名字寫對了嗎？點選最符合您家裡的保單寫法，<span class="text-amber-300 font-semibold">立即看稅務避險重點</span>
+            </p>
+        </div>
+    </header>
+
+    <!-- 主要互動內容區 -->
+    <main class="max-w-xl mx-auto px-4 sm:px-6 -mt-6 pb-12 relative z-20 space-y-6">
+
+        <!-- 測驗題目卡片 -->
+        <section aria-labelledby="quiz-question" class="bg-white rounded-2xl shadow-md border border-slate-200/80 p-5 sm:p-6">
+            <div class="flex items-start gap-3 mb-5 pb-4 border-b border-slate-100">
+                <span class="flex-shrink-0 w-8 h-8 rounded-xl bg-navy-900 text-amber-400 font-black text-base flex items-center justify-center shadow-sm">
+                    Q
+                </span>
+                <div>
+                    <h2 id="quiz-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug">
+                        這張保單主要是誰買、未來錢給誰用？
+                    </h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                        不用翻保單，直覺點選一個最接近的情境即可：
+                    </p>
+                </div>
+            </div>
+
+            <!-- 5 個大型可點擊選項容器 -->
+            <div id="options-container" class="space-y-3" role="radiogroup" aria-label="保單關係人配置選項">
+                <!-- 由 JavaScript 動態渲染選項卡片 -->
+            </div>
+        </section>
+
+        <!-- 即時專屬診斷報告卡片 (初始隱藏，點擊選項後平滑顯示) -->
+        <section id="result-section" class="hidden" aria-live="polite">
+            <div id="result-card" class="bg-white rounded-2xl shadow-xl border-2 border-amber-500/40 overflow-hidden animate-report">
+                <!-- 報告頂部狀態列 -->
+                <div id="result-header" class="bg-navy-900 text-white p-5 sm:p-6">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span id="result-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold tracking-wide bg-amber-500 text-navy-950">
+                            選項 A 診斷報告
+                        </span>
+                        <span id="result-risk-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                            <!-- 動態填入燈號 -->
+                        </span>
+                    </div>
+                    <h3 id="result-title" class="text-xl sm:text-2xl font-black text-white leading-snug">
+                        <!-- 動態填入配置類型名稱 -->
+                    </h3>
+                    <p id="result-tagline" class="text-slate-300 text-sm mt-1">
+                        <!-- 動態填入一句話總結 -->
+                    </p>
+                </div>
+
+                <!-- 關係人視覺化架構圖 -->
+                <div class="bg-slate-50 px-5 py-4 border-b border-slate-200/80">
+                    <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+                        <svg class="w-4 h-4 text-navy-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span>保單關係人架構一覽</span>
+                    </div>
+                    <div id="roles-diagram" class="grid grid-cols-4 gap-1.5 sm:gap-2 text-center">
+                        <!-- 由 JavaScript 動態填入 4 個角色卡片 -->
+                    </div>
+                </div>
+
+                <!-- 報告詳細解析內容 -->
+                <div class="p-5 sm:p-6 space-y-5">
+                    <!-- 稅務亮點 -->
+                    <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4">
+                        <div class="flex items-center gap-2 text-emerald-900 font-bold text-base mb-1.5">
+                            <span class="text-lg">✅</span>
+                            <span>這組寫法的稅務亮點</span>
+                        </div>
+                        <p id="result-highlight" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <!-- 動態填入 -->
+                        </p>
+                    </div>
+
+                    <!-- 潛在稅務地雷與關鍵數字 -->
+                    <div id="result-warning-box" class="bg-amber-50/80 border border-amber-200 rounded-xl p-4">
+                        <div class="flex items-center gap-2 text-amber-900 font-bold text-base mb-1.5">
+                            <span class="text-lg">⚠️</span>
+                            <span id="result-warning-title">留意稅務地雷與關鍵數字</span>
+                        </div>
+                        <p id="result-warning" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <!-- 動態填入 -->
+                        </p>
+                    </div>
+
+                    <!-- 顧問避險建議 -->
+                    <div class="bg-slate-100/90 border border-slate-200 rounded-xl p-4">
+                        <div class="flex items-center gap-2 text-navy-900 font-bold text-base mb-1.5">
+                            <span class="text-lg">💡</span>
+                            <span>專屬顧問避險建議</span>
+                        </div>
+                        <p id="result-advice" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                            <!-- 動態填入 -->
+                        </p>
+                    </div>
+
+                    <!-- 一鍵回傳與零壓力諮詢互動區 -->
+                    <div class="pt-3 border-t border-slate-200 space-y-3">
+                        <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 rounded-xl p-4 text-center">
+                            <p class="text-xs sm:text-sm font-bold text-slate-800 mb-1">
+                                想確認手邊保單額度或細節？不用跑一趟公司！
+                            </p>
+                            <p class="text-xs text-slate-600 mb-3">
+                                點擊下方按鈕複製您的測驗配置，直接貼回 LINE，我們線上 5 分鐘快速對焦即可 😊
+                            </p>
+
+                            <!-- 一鍵複製按鈕 -->
+                            <button id="copy-btn" type="button" onclick="copyResultToClipboard()"
+                                class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 active:scale-[0.99] text-white font-bold text-base shadow-md shadow-amber-500/25 flex items-center justify-center gap-2 transition-all cursor-pointer">
+                                <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/>
+                                </svg>
+                                <span id="copy-btn-text">📋 一鍵複製我的測驗結果（貼回 LINE 給顧問）</span>
+                            </button>
+
+                            <!-- 複製成功提示訊息框 (取代 alert) -->
+                            <div id="copy-toast" class="hidden mt-3 py-2.5 px-3 rounded-lg bg-emerald-600 text-white text-xs sm:text-sm font-bold flex items-center justify-center gap-1.5 shadow-sm">
+                                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                <span>已複製成功！請直接切換回 LINE 對話框「貼上發送」即可</span>
+                            </div>
+                        </div>
+
+                        <!-- 快速切換其他選項按鈕 -->
+                        <button type="button" onclick="scrollToOptions()"
+                            class="w-full py-3 px-4 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-semibold text-sm flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
+                            <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            <span>重新測驗 ／ 看看其他保單寫法比較</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 可摺疊：保單稅務 30 秒黃金口訣補充卡 -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+            <button type="button" id="accordion-toggle" onclick="toggleGoldenRules()" aria-expanded="false"
+                class="w-full p-4 sm:p-5 flex items-center justify-between text-left bg-slate-50/70 hover:bg-slate-100/80 transition-colors cursor-pointer">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-base">
+                        🔑
+                    </span>
+                    <div>
+                        <h3 class="font-bold text-slate-900 text-base">保單稅務 30 秒黃金口訣</h3>
+                        <p class="text-xs text-slate-500">點擊展開查看 3 大核心稅務判斷原則</p>
+                    </div>
+                </div>
+                <svg id="accordion-icon" class="w-5 h-5 text-slate-500 transform transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
+
+            <div id="golden-rules-content" class="hidden p-5 border-t border-slate-100 space-y-3.5 bg-white">
+                <div class="flex items-start gap-3">
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full bg-navy-900 text-amber-400 text-xs font-bold flex items-center justify-center mt-0.5">1</span>
+                    <div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base">誰出錢（要保人）＝ 誰的財產</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">出資繳保費的人擁有保單價值準備金（保價金），資產歸屬看「要保人」是誰。</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full bg-navy-900 text-amber-400 text-xs font-bold flex items-center justify-center mt-0.5">2</span>
+                    <div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base">名字一換 ＝ 財產移轉（留意 244 萬）</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">無償變更要保人、或生存金給非要保人領取，全年超過 <span class="font-bold text-amber-700">244 萬元</span>免稅額就會觸發贈與稅。</p>
+                    </div>
+                </div>
+                <div class="flex items-start gap-3">
+                    <span class="flex-shrink-0 w-6 h-6 rounded-full bg-navy-900 text-amber-400 text-xs font-bold flex items-center justify-center mt-0.5">3</span>
+                    <div>
+                        <p class="font-bold text-slate-900 text-sm sm:text-base">生前 2 年內改名字 ＝ 仍算遺產</p>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">原要保人在變更要保人後 <span class="font-bold text-amber-700">2 年內身故</span>，保價金仍會被視為「擬制遺產」併入遺產總額課稅。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 隱藏的複製專用 textarea (確保 iFrame 與 LINE 內建瀏覽器 100% 相容) -->
+        <textarea id="clipboard-helper" class="sr-only" aria-hidden="true" readonly></textarea>
+    </main>
+
+    <!-- 頁尾說明 -->
+    <footer class="bg-navy-950 text-slate-300 py-7 px-4 text-center border-t border-slate-800">
+        <div class="max-w-xl mx-auto space-y-2">
+            <p class="text-sm font-bold text-amber-400 tracking-wide">
+                元大證券  永和分公司
+            </p>
+            <p class="text-xs text-slate-400">
+                本測驗依據台灣現行遺產及贈與稅法、所得基本稅額條例整理，實際稅負仍以國稅局核定與個案保單條款為準。
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * 5 種保單關係人稅務情境資料庫
+         */
+        const quizData = {
+            A: {
+                key: 'A',
+                shortLabel: '選項 A',
+                optionTitle: '爸媽買、自己當被保人',
+                optionDesc: '每年還本金／生存金自己領，以後身故才留給小孩',
+                roles: {
+                    proposer: '父／母',
+                    insured: '父／母',
+                    survivalBen: '父／母',
+                    deathBen: '子女'
+                },
+                riskLevel: 'low',
+                riskText: '🟢 稅務風險低（最穩健架構）',
+                riskBadgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40',
+                reportTitle: '退休自用 ＋ 身故傳承型',
+                tagline: '掌控權最高、生前金流最單純的經典配置',
+                highlight: '生存金或滿期金由父母（要保人）自己領回運用，因為出錢與領錢為同一人，原則上完全沒有「贈與稅」與「生存金最低稅負制」的問題，資產控制權 100% 留在自己手上。',
+                warningTitle: '留意「3,740 萬」免稅額與實質課稅原則',
+                warning: '未來身故保險金指定給子女領取時，因要保人與受益人不同人，需計入子女申報戶的「最低稅負制（基本所得額）」，全年合計有 <strong class="text-amber-800">3,740 萬元</strong>免稅額（超過部分才計稅）；另外需留意投保時是否符合「高齡、重病、臨終前大額躉繳」等國稅局實質課稅樣態。',
+                advice: '這組寫法非常適合作為退休金流與資產傳承的核心底座！建議定期檢視名下所有同類型保單的「身故給付總額」是否接近 3,740 萬元門檻，即可安心持有。',
+                copyText: '我剛做了1分鐘保單稅務體檢，我的配置是【選項 A：退休自用＋身故傳承型（父/父/父/子）】，想請教 3,740 萬最低稅負制額度與保單檢視的細節！'
+            },
+            B: {
+                key: 'B',
+                shortLabel: '選項 B',
+                optionTitle: '爸媽買、自己當被保人',
+                optionDesc: '每年還本金／生存金直接給小孩領，以後也留給小孩',
+                roles: {
+                    proposer: '父／母',
+                    insured: '父／母',
+                    survivalBen: '子女',
+                    deathBen: '子女'
+                },
+                riskLevel: 'high',
+                riskText: '🔴 留意雙重稅務紅線（贈與＋最低稅負）',
+                riskBadgeClass: 'bg-rose-500/25 text-rose-200 border border-rose-400/40',
+                reportTitle: '隱形照顧子女生活費型',
+                tagline: '看似方便自動發生活費，卻最容易踩到稅務地雷',
+                highlight: '父母保單控制權仍在自己手上，不必擔心小孩提前把整張保單解約花掉，同時能透過保單機制每年固定撥一筆生活費給子女。',
+                warningTitle: '兩大關鍵稅務地雷（244 萬贈與稅 ＋ 全額最低稅負）',
+                warning: '1. <strong class="text-rose-800">贈與稅風險</strong>：錢是父母出、但小孩領走，每年小孩領到的生存金都會計入父母年度贈與額度，加計其他轉帳若超過 <strong class="text-rose-800">244 萬元</strong>就會被課贈與稅。<br>2. <strong class="text-rose-800">最低稅負制風險</strong>：生存金給不同人領，會「全額」計入子女申報戶的基本所得額（沒有 3,740 萬免稅額！）。',
+                advice: '建議立刻核對這張保單「每年配發的生存金金額」是否接近 244 萬元，或是否與您平時匯給小孩的零用錢加總超標；必要時可將生存金受益人改回父母本人，領回後再分批轉贈。',
+                copyText: '我剛做了1分鐘保單稅務體檢，我的配置是【選項 B：隱形照顧子女生活費型（父/父/子/子）】，想請教生存金 244 萬贈與稅與最低稅負制的影響！'
+            },
+            C: {
+                key: 'C',
+                shortLabel: '選項 C',
+                optionTitle: '爸媽買、小孩當被保人',
+                optionDesc: '每年還本金／生存金爸媽自己領回用',
+                roles: {
+                    proposer: '父／母',
+                    insured: '子女',
+                    survivalBen: '父／母',
+                    deathBen: '父／母'
+                },
+                riskLevel: 'medium',
+                riskText: '🟡 留意「要保人先身故」遺產稅風險',
+                riskBadgeClass: 'bg-amber-500/25 text-amber-200 border border-amber-400/40',
+                reportTitle: '三代保單 ／ 資產完全掌控型',
+                tagline: '生前控制權 100% 鎖定，但需預防父母早於子女離開',
+                highlight: '因為出錢的人（要保人）與領錢的人（生存及身故受益人）都是同一位父母，在保單有效期間領取生存金、或不幸發生身故理賠時，皆無贈與稅與最低稅負制問題。',
+                warningTitle: '最大隱憂：要保人比被保險人（子女）早離開',
+                warning: '因為小孩（被保險人）仍健在，保單不會啟動身故理賠；此時截至父母身故當天的<strong class="text-amber-800">「保單價值準備金（保價金）」</strong>會被國稅局視為父母遺留的財產權，全額併入父母遺產總額課徵遺產稅，且需全體繼承人同意才能變更要保人。',
+                advice: '若保單累積的保價金已相當可觀，建議趁父母健康時提前規劃「要保人接班」；若決定變更要保人給子女，務必注意變更日保價金是否超過 <strong class="text-slate-900">244 萬元</strong>免稅額，以及變更後 <strong class="text-slate-900">2 年內身故</strong>仍算擬制遺產的規定。',
+                copyText: '我剛做了1分鐘保單稅務體檢，我的配置是【選項 C：三代保單／資產完全掌控型（父/子/父/父）】，想請教保價金與未來變更要保人的規劃細節！'
+            },
+            D: {
+                key: 'D',
+                shortLabel: '選項 D',
+                optionTitle: '爸媽買、小孩當被保人',
+                optionDesc: '每年還本金／生存金直接進小孩帳戶當生活費',
+                roles: {
+                    proposer: '父／母',
+                    insured: '子女',
+                    survivalBen: '子女',
+                    deathBen: '父／母'
+                },
+                riskLevel: 'medium',
+                riskText: '🟡 留意滿期金／生存金 244 萬贈與紅線',
+                riskBadgeClass: 'bg-amber-500/25 text-amber-200 border border-amber-400/40',
+                reportTitle: '替子女存教育 ／ 生活基金型',
+                tagline: '最常見的親子儲蓄險寫法，小心滿期領錢那年超標',
+                highlight: '身故受益人寫父母（與要保人同一人），因此身故給付無最低稅負制問題；同時能讓每年的還本金自動匯入小孩帳戶，累積教育基金。',
+                warningTitle: '滿期金一次領回超過 244 萬恐被補稅',
+                warning: '每年的生存金或滿期金直接進小孩戶頭，國稅局會認定為父母對子女的無償贈與，同時計入贈與稅與最低稅負制。若儲蓄險到期「一次領回的滿期金」加上當年度其他匯款超過 <strong class="text-amber-800">244 萬元</strong>，就會直接踩到贈與稅紅線！',
+                advice: '請先確認這張保單未來「滿期金一次領回」或「每年還本金」的金額是否超過 244 萬元；若快接近上限，建議在滿期前提前將生存／滿期受益人改回父母本人，領回後再分年轉贈給小孩。',
+                copyText: '我剛做了1分鐘保單稅務體檢，我的配置是【選項 D：替子女存教育／生活基金型（父/子/子/父）】，想請教滿期金／生存金 244 萬免稅額的細節！'
+            },
+            E: {
+                key: 'E',
+                shortLabel: '選項 E',
+                optionTitle: '用每年 244 萬贈與免稅額投保',
+                optionDesc: '直接幫小孩投保（要保人、被保人都是小孩）',
+                roles: {
+                    proposer: '子女',
+                    insured: '子女',
+                    survivalBen: '子女',
+                    deathBen: '父／母'
+                },
+                riskLevel: 'low',
+                riskText: '🟢 稅務風險低（關鍵在「扣款金流」合規）',
+                riskBadgeClass: 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40',
+                reportTitle: '免稅額分年自然傳承型',
+                tagline: '最具稅務遠見的規劃，資產隨時間自然留在下一代',
+                highlight: '保單從頭到尾都是子女的名字（要保人＝被保險人＝生存受益人），未來生存金與滿期金自己領完全不課稅，且父母百年後這張保單也不會被計入父母遺產稅。',
+                warningTitle: '最大地雷：直接從父母戶頭扣款繳保費（間接贈與）',
+                warning: '實務上最常出錯的地方在於「要保人寫小孩，但保費直接用父母的銀行帳戶或信用卡扣款」！國稅局會將此認定為<strong class="text-amber-800">「間接贈與」</strong>，在繳交保費的當下就直接計入父母年度贈與總額（若加計其他轉帳超過 244 萬卻未申報，將面臨補稅與罰鍰）。',
+                advice: '請務必確認保單的「授權扣款帳戶」為<strong class="text-slate-900">子女本人名下帳戶</strong>！正確標準做法是：每年先從父母帳戶轉帳（在 244 萬免稅額內）至子女帳戶並保留轉帳明細，再由子女帳戶自動扣繳保費，金流就 100% 合規漂亮。',
+                copyText: '我剛做了1分鐘保單稅務體檢，我的配置是【選項 E：免稅額分年自然傳承型（子/子/子/父）】，想請教繳費金流與 244 萬免稅額的實務細節！'
+            }
+        };
+
+        let currentSelectedKey = null;
+
+        /**
+         * 初始化渲染 5 個測驗選項卡片
+         */
+        function renderOptions() {
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+
+            Object.values(quizData).forEach((item) => {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.id = `opt-btn-${item.key}`;
+                button.setAttribute('role', 'radio');
+                button.setAttribute('aria-checked', 'false');
+                button.onclick = () => selectOption(item.key);
+                button.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-slate-50/60 hover:border-amber-400 hover:bg-amber-50/30 flex items-start gap-3.5 cursor-pointer group';
+
+                button.innerHTML = `
+                    <span id="opt-badge-${item.key}" class="flex-shrink-0 w-9 h-9 rounded-xl bg-white border-2 border-slate-300 group-hover:border-amber-500 text-navy-900 font-black text-base flex items-center justify-center shadow-xs transition-colors">
+                        ${item.key}
+                    </span>
+                    <div class="flex-1 min-w-0">
+                        <div class="font-bold text-slate-900 text-base leading-snug group-hover:text-navy-900">
+                            ${item.optionTitle}
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+                            ${item.optionDesc}
+                        </p>
+                    </div>
+                    <span class="flex-shrink-0 self-center text-slate-400 group-hover:text-amber-600 transition-transform group-hover:translate-x-0.5">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </span>
+                `;
+                container.appendChild(button);
+            });
+        }
+
+        /**
+         * 使用者點選選項 A~E 時觸發
+         */
+        function selectOption(key) {
+            const data = quizData[key];
+            if (!data) return;
+
+            currentSelectedKey = key;
+
+            // 更新選項卡片選取樣式
+            Object.keys(quizData).forEach((k) => {
+                const btn = document.getElementById(`opt-btn-${k}`);
+                const badge = document.getElementById(`opt-badge-${k}`);
+                if (k === key) {
+                    btn.classList.add('selected');
+                    btn.setAttribute('aria-checked', 'true');
+                    badge.className = 'flex-shrink-0 w-9 h-9 rounded-xl bg-amber-500 border-2 border-amber-500 text-white font-black text-base flex items-center justify-center shadow-sm';
+                } else {
+                    btn.classList.remove('selected');
+                    btn.setAttribute('aria-checked', 'false');
+                    badge.className = 'flex-shrink-0 w-9 h-9 rounded-xl bg-white border-2 border-slate-300 group-hover:border-amber-500 text-navy-900 font-black text-base flex items-center justify-center shadow-xs transition-colors';
+                }
+            });
+
+            // 填入診斷報告內容
+            document.getElementById('result-badge').textContent = `${data.shortLabel} 專屬體檢報告`;
+            const riskPill = document.getElementById('result-risk-pill');
+            riskPill.textContent = data.riskText;
+            riskPill.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${data.riskBadgeClass}`;
+
+            document.getElementById('result-title').textContent = data.reportTitle;
+            document.getElementById('result-tagline').textContent = data.tagline;
+
+            // 渲染關係人架構圖 (要保人 / 被保險人 / 生存受益人 / 身故受益人)
+            const rolesDiagram = document.getElementById('roles-diagram');
+            const roleItems = [
+                { label: '要保人(出錢)', value: data.roles.proposer, highlight: true },
+                { label: '被保險人', value: data.roles.insured, highlight: false },
+                { label: '生存受益人', value: data.roles.survivalBen, highlight: true },
+                { label: '身故受益人', value: data.roles.deathBen, highlight: false }
+            ];
+            rolesDiagram.innerHTML = roleItems.map(r => `
+                <div class="bg-white rounded-lg p-2 border ${r.highlight ? 'border-amber-300 shadow-xs' : 'border-slate-200'}">
+                    <div class="text-[11px] text-slate-500 font-medium leading-tight">${r.label}</div>
+                    <div class="text-sm sm:text-base font-black ${r.value === '子女' ? 'text-amber-700' : 'text-navy-900'} mt-1">
+                        ${r.value}
+                    </div>
+                </div>
+            `).join('');
+
+            // 填入文字解析
+            document.getElementById('result-highlight').innerHTML = data.highlight;
+            document.getElementById('result-warning-title').textContent = data.warningTitle;
+            document.getElementById('result-warning').innerHTML = data.warning;
+            document.getElementById('result-advice').innerHTML = data.advice;
+
+            // 隱藏先前的複製成功提示並重置按鈕文字
+            document.getElementById('copy-toast').classList.add('hidden');
+            document.getElementById('copy-btn-text').textContent = `📋 一鍵複製我的測驗結果（貼回 LINE 給顧問）`;
+
+            // 顯示診斷報告並重新觸發淡入動畫
+            const resultSection = document.getElementById('result-section');
+            const resultCard = document.getElementById('result-card');
+            resultSection.classList.remove('hidden');
+            resultCard.classList.remove('animate-report');
+            void resultCard.offsetWidth; // 強制 reflow 以重啟動畫
+            resultCard.classList.add('animate-report');
+
+            // 平滑捲動至診斷報告卡片
+            setTimeout(() => {
+                resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+        }
+
+        /**
+         * 一鍵複製測驗結果文字（相容 LINE 內建瀏覽器與 iFrame 環境）
+         */
+        function copyResultToClipboard() {
+            if (!currentSelectedKey) return;
+            const textToCopy = quizData[currentSelectedKey].copyText;
+            const helper = document.getElementById('clipboard-helper');
+            helper.value = textToCopy;
+            helper.classList.remove('sr-only');
+            helper.select();
+            helper.setSelectionRange(0, 99999); // 支援 iOS 行動裝置選取
+
+            let success = false;
+            try {
+                success = document.execCommand('copy');
+            } catch (err) {
+                success = false;
+            }
+            helper.classList.add('sr-only');
+
+            if (success) {
+                const toast = document.getElementById('copy-toast');
+                const btnText = document.getElementById('copy-btn-text');
+                toast.classList.remove('hidden');
+                btnText.textContent = '✅ 已複製結果！請貼回 LINE 發送';
+            }
+        }
+
+        /**
+         * 捲動回選項區塊以比較其他寫法
+         */
+        function scrollToOptions() {
+            const questionEl = document.getElementById('quiz-question');
+            questionEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        /**
+         * 摺疊／展開 30 秒黃金口訣
+         */
+        function toggleGoldenRules() {
+            const content = document.getElementById('golden-rules-content');
+            const icon = document.getElementById('accordion-icon');
+            const toggleBtn = document.getElementById('accordion-toggle');
+            const isHidden = content.classList.contains('hidden');
+
+            if (isHidden) {
+                content.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+                toggleBtn.setAttribute('aria-expanded', 'true');
+            } else {
+                content.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+                toggleBtn.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // 頁面載入完成後初始化選項
+        document.addEventListener('DOMContentLoaded', renderOptions);
+    </script>
+</body>
+</html>
